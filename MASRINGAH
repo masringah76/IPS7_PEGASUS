@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPS Explorer - Kelas 7</title>
+    
+    <!-- Memuat Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Memuat Font Awesome (untuk ikon) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Memuat Google Font (Poppins) -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Menggunakan font Poppins sebagai font utama */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f7faff; /* Latar belakang biru yang sangat muda */
+        }
+        
+        /* Menyembunyikan semua halaman (div) secara default */
+        .page {
+            display: none;
+        }
+        
+        /* Menampilkan halaman yang aktif */
+        .page.active {
+            display: block;
+        }
+        
+        /* Efek bayangan dan transisi untuk kartu (card) */
+        .card-hover {
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        
+        /* Latar belakang header dengan gradien */
+        .header-gradient {
+            background: linear-gradient(to right, #007bff, #0056b3); /* Gradien biru */
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- ===== HEADER / NAVIGASI ===== -->
+    <nav class="header-gradient text-white shadow-lg sticky top-0 z-50 rounded-b-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Bagian Kiri: Logo/Judul -->
+                <div class="flex-shrink-0">
+                    <a href="#" class="flex items-center space-x-2" onclick="showPage('homePage')">
+                        <i class="fas fa-compass text-3xl"></i>
+                        <span class="font-bold text-2xl">IPS Explorer</span>
+                    </a>
+                </div>
+                
+                <!-- Bagian Kanan: Menu Navigasi -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#" onclick="showPage('homePage')" class="nav-link px-3 py-2 rounded-md text-sm font-medium hover:bg-white hover:text-blue-700 transition duration-300">
+                            <i class="fas fa-home mr-1"></i> Beranda
+                        </a>
+                        <a href="#" onclick="showPage('subjectPage')" class="nav-link px-3 py-2 rounded-md text-sm font-medium hover:bg-white hover:text-blue-700 transition duration-300">
+                            <i class="fas fa-map-marked-alt mr-1"></i> Peta Petualangan
+                        </a>
+                        <a href="#" onclick="showPage('helpPage')" class="nav-link px-3 py-2 rounded-md text-sm font-medium hover:bg-white hover:text-blue-700 transition duration-300">
+                            <i class="fas fa-question-circle mr-1"></i> Bantuan
+                        </a>
+                        <a href="#" onclick="showPage('adminPage')" class="nav-link px-3 py-2 rounded-md text-sm font-medium hover:bg-white hover:text-blue-700 transition duration-300">
+                            <i class="fas fa-cog mr-1"></i> Admin
+                        </a>
+                    </div>
+                </div>
+                <!-- Tombol Menu Mobile -->
+                <div class="-mr-2 flex md:hidden">
+                    <button id="mobile-menu-button" class="inline-flex items-center justify-center p-2 rounded-md text-white hover:bg-blue-800 focus:outline-none">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Menu Mobile (Dropdown) -->
+        <div id="mobile-menu" class="md:hidden hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#" onclick="showPage('homePage')" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-white hover:text-blue-700 transition duration-300"><i class="fas fa-home mr-2"></i>Beranda</a>
+                <a href="#" onclick="showPage('subjectPage')" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-white hover:text-blue-700 transition duration-300"><i class="fas fa-map-marked-alt mr-2"></i>Peta Petualangan</a>
+                <a href="#" onclick="showPage('helpPage')" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-white hover:text-blue-700 transition duration-300"><i class="fas fa-question-circle mr-2"></i>Bantuan</a>
+                <a href="#" onclick="showPage('adminPage')" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-white hover:text-blue-700 transition duration-300"><i class="fas fa-cog mr-2"></i>Admin</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== KONTEN UTAMA ===== -->
+    <main class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+
+        <!-- ===== HALAMAN: BERANDA (HOME) ===== -->
+        <div id="homePage" class="page active px-4 py-6">
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+                <h1 class="text-3xl font-bold text-gray-900">Selamat Datang, Penjelajah Muda!</h1>
+                <p class="mt-2 text-lg text-gray-700">Kamu siap menjelajahi dunia IPS hari ini? Petualangan baru menantimu!</p>
+            </div>
+
+            <!-- Bagian "Lanjutkan Misi" dan "Pengumuman" -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                <!-- Kartu Lanjutkan Misi -->
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h2 class="text-xl font-bold text-blue-700 border-b pb-2"><i class="fas fa-play-circle mr-2"></i>Lanjutkan Misi Terakhir</h2>
+                    <p class="mt-3 text-gray-600">Terakhir kamu mempelajari:</p>
+                    <h3 class="text-lg font-semibold text-gray-800 mt-1">Bab 1 - Misi 1.2: Membaca Peta</h3>
+                    <button class="mt-4 w-full bg-blue-600 text-white py-2 px-4 rounded-lg font-semibold hover:bg-blue-700 transition duration-300">
+                        Lanjutkan Belajar
+                    </button>
+                </div>
+
+                <!-- Kartu Pengumuman -->
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h2 class="text-xl font-bold text-yellow-600 border-b pb-2"><i class="fas fa-bullhorn mr-2"></i>Papan Pengumuman</h2>
+                    <div class="mt-3 space-y-2">
+                        <div class="bg-yellow-50 p-3 rounded-lg border border-yellow-200">
+                            <h4 class="font-semibold">Ulangan Harian Bab 1</h4>
+                            <p class="text-sm text-gray-700">Jangan lupa, ulangan harian Bab 1 akan dilaksanakan hari Jumat ini. Semangat belajar!</p>
+                        </div>
+                        <div class="bg-gray-50 p-3 rounded-lg border border-gray-200">
+                            <h4 class="font-semibold">Proyek Peta</h4>
+                            <p class="text-sm text-gray-700">Batas pengumpulan proyek peta lingkungan adalah 3 hari lagi.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== HALAMAN: MATA PELAJARAN (PETA PETUALANGAN) ===== -->
+        <div id="subjectPage" class="page px-4 py-6">
+            <h1 class="text-3xl font-bold text-gray-900 mb-6">Peta Petualangan: IPS Kelas 7</h1>
+            
+            <!-- Grid untuk "Pulau" (Bab) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Pulau 1: Geografi -->
+                <div onclick="showChapter('bab1')" class="card-hover bg-white rounded-xl overflow-hidden cursor-pointer">
+                    <img class="h-48 w-full object-cover" src="https://placehold.co/600x400/0284c7/white?text=Pulau+Geografi" alt="[Gambar ilustrasi geografi]">
+                    <div class="p-5">
+                        <h3 class="text-xl font-bold text-gray-900">Bab 1: Pulau Geografi</h3>
+                        <p class="mt-1 text-gray-600">Manusia, Tempat, dan Lingkungan.</p>
+                        <!-- Progress Bar -->
+                        <div class="w-full bg-gray-200 rounded-full h-2.5 mt-4">
+                            <div class="bg-blue-600 h-2.5 rounded-full" style="width: 45%"></div>
+                        </div>
+                        <p class="text-sm text-gray-500 mt-1">45% Selesai</p>
+                    </div>
+                </div>
+
+                <!-- Pulau 2: Interaksi -->
+                <div onclick="showChapter('bab2')" class="card-hover bg-white rounded-xl overflow-hidden cursor-pointer">
+                    <img class="h-48 w-full object-cover" src="https://placehold.co/600x400/10b981/white?text=Desa+Interaksi" alt="[Gambar ilustrasi interaksi sosial]">
+                    <div class="p-5">
+                        <h3 class="text-xl font-bold text-gray-900">Bab 2: Desa Interaksi</h3>
+                        <p class="mt-1 text-gray-600">Interaksi Sosial dan Lembaga Sosial.</p>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5 mt-4">
+                            <div class="bg-green-600 h-2.5 rounded-full" style="width: 10%"></div>
+                        </div>
+                        <p class="text-sm text-gray-500 mt-1">10% Selesai</p>
+                    </div>
+                </div>
+
+                <!-- Pulau 3: Kebutuhan (Terkunci) -->
+                <div class="card-hover bg-white rounded-xl overflow-hidden opacity-60 cursor-not-allowed">
+                    <div class="relative">
+                        <img class="h-48 w-full object-cover" src="https://placehold.co/600x400/f59e0b/white?text=Pasar+Kebutuhan" alt="[Gambar ilustrasi pasar/ekonomi]">
+                        <div class="absolute inset-0 bg-gray-700 bg-opacity-50 flex items-center justify-center">
+                            <i class="fas fa-lock text-white text-5xl"></i>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-xl font-bold text-gray-900">Bab 3: Pasar Kebutuhan</h3>
+                        <p class="mt-1 text-gray-600">Aktivitas Manusia & Kebutuhan.</p>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5 mt-4">
+                            <div class="bg-yellow-500 h-2.5 rounded-full" style="width: 0%"></div>
+                        </div>
+                        <p class="text-sm text-gray-500 mt-1">0% Selesai (Terkunci)</p>
+                    </div>
+                </div>
+                
+                <!-- Pulau 4: Sejarah (Terkunci) -->
+                 <div class="card-hover bg-white rounded-xl overflow-hidden opacity-60 cursor-not-allowed">
+                    <div class="relative">
+                        <img class="h-48 w-full object-cover" src="https://placehold.co/600x400/8b5cf6/white?text=Candi+Waktu" alt="[Gambar ilustrasi candi/sejarah]">
+                        <div class="absolute inset-0 bg-gray-700 bg-opacity-50 flex items-center justify-center">
+                            <i class="fas fa-lock text-white text-5xl"></i>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-xl font-bold text-gray-900">Bab 4: Candi Waktu</h3>
+                        <p class="mt-1 text-gray-600">Masa Praaksara, Hindu-Buddha, Islam.</p>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5 mt-4">
+                            <div class="bg-purple-500 h-2.5 rounded-full" style="width: 0%"></div>
+                        </div>
+                        <p class="text-sm text-gray-500 mt-1">0% Selesai (Terkunci)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== HALAMAN: DETAIL BAB (CHAPTER) ===== -->
+        <div id="chapterPage" class="page px-4 py-6">
+            <button onclick="showPage('subjectPage')" class="mb-4 text-blue-600 hover:text-blue-800 font-semibold">
+                <i class="fas fa-arrow-left mr-2"></i> Kembali ke Peta Petualangan
+            </button>
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+                <h1 id="chapterTitle" class="text-3xl font-bold text-gray-900"></h1>
+                <p id="chapterDescription" class="mt-2 text-lg text-gray-700"></p>
+            </div>
+            
+            <h2 class="text-2xl font-bold text-gray-800 mt-8 mb-4">Daftar Misi (Materi)</h2>
+            <!-- Daftar Misi akan di-generate oleh JavaScript -->
+            <div id="chapterMisiList" class="space-y-4">
+                <!-- Contoh Misi (akan dihapus oleh JS) -->
+                <div class="bg-white p-4 rounded-lg shadow flex items-center justify-between">
+                    <div class="flex items-center">
+                        <i class="fas fa-play-circle text-blue-500 text-3xl mr-4"></i>
+                        <div>
+                            <h3 class="font-bold text-lg">Misi 1.1: Apa itu Ruang?</h3>
+                            <span class="text-sm text-gray-500">Video Animasi</span>
+                        </div>
+                    </div>
+                    <button class="bg-blue-600 text-white py-2 px-5 rounded-lg font-semibold hover:bg-blue-700">
+                        Mulai
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== HALAMAN: BANTUAN (HELP) ===== -->
+        <div id="helpPage" class="page px-4 py-6">
+            <h1 class="text-3xl font-bold text-gray-900 mb-6">Pusat Bantuan</h1>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- FAQ (Tanya Jawab) -->
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h2 class="text-xl font-bold text-blue-700 border-b pb-2 mb-4"><i class="fas fa-question-circle mr-2"></i>Tanya Jawab (FAQ)</h2>
+                    <div class="space-y-4">
+                        <!-- Pertanyaan 1 -->
+                        <details class="group">
+                            <summary class="flex justify-between items-center font-semibold cursor-pointer p-3 bg-gray-50 rounded-lg">
+                                Bagaimana cara mengerjakan misi?
+                                <i class="fas fa-chevron-down group-open:rotate-180 transition-transform"></i>
+                            </summary>
+                            <p class="text-gray-700 mt-2 p-3">
+                                Cukup klik "Peta Petualangan", pilih Bab (Pulau) yang ingin kamu pelajari, lalu pilih "Misi" (Materi) dari daftar. Klik tombol "Mulai" untuk membuka materi.
+                            </p>
+                        </details>
+                        <!-- Pertanyaan 2 -->
+                        <details class="group">
+                            <summary class="flex justify-between items-center font-semibold cursor-pointer p-3 bg-gray-50 rounded-lg">
+                                Mengapa Bab 3 terkunci?
+                                <i class="fas fa-chevron-down group-open:rotate-180 transition-transform"></i>
+                            </summary>
+                            <p class="text-gray-700 mt-2 p-3">
+                                Bab baru akan terbuka setelah kamu menyelesaikan semua misi dan lulus "Ujian Pos Pemeriksaan" di bab sebelumnya.
+                            </p>
+                        </details>
+                        <!-- Pertanyaan 3 -->
+                        <details class="group">
+                            <summary class="flex justify-between items-center font-semibold cursor-pointer p-3 bg-gray-50 rounded-lg">
+                                Di mana saya bisa melihat nilai?
+                                <i class="fas fa-chevron-down group-open:rotate-180 transition-transform"></i>
+                            </summary>
+                            <p class="text-gray-700 mt-2 p-3">
+                                Nilai kuis dan ujian akan langsung ditampilkan setelah kamu selesai mengerjakan. Rangkuman nilai total akan diinfokan oleh guru di akhir semester.
+                            </p>
+                        </details>
+                    </div>
+                </div>
+                <!-- Hubungi Guru -->
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h2 class="text-xl font-bold text-green-700 border-b pb-2 mb-4"><i class="fas fa-envelope mr-2"></i>Hubungi Guru</h2>
+                    <p class="text-gray-700 mb-4">Punya pertanyaan yang tidak ada di FAQ? Kirim pesan langsung ke guru.</p>
+                    <form>
+                        <div class="mb-4">
+                            <label for="subject" class="block text-sm font-medium text-gray-700 mb-1">Subjek</label>
+                            <input type="text" id="subject" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Misal: Tidak bisa buka video Bab 1">
+                        </div>
+                        <div class="mb-4">
+                            <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Pesan</label>
+                            <textarea id="message" rows="4" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Jelaskan pertanyaan atau masalahmu di sini..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-green-600 text-white py-2 px-4 rounded-lg font-semibold hover:bg-green-700 transition duration-300">
+                            Kirim Pesan
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== HALAMAN: ADMIN ===== -->
+        <div id="adminPage" class="page px-4 py-6">
+            <h1 class="text-3xl font-bold text-gray-900 mb-6"><i class="fas fa-cog mr-2"></i>Panel Admin Guru</h1>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Kartu Admin: Kelola Materi -->
+                <div class="card-hover bg-white p-6 rounded-xl shadow-lg text-center cursor-pointer">
+                    <i class="fas fa-book-open text-blue-600 text-5xl"></i>
+                    <h3 class="mt-4 text-xl font-bold text-gray-900">Kelola Materi</h3>
+                    <p class="mt-1 text-gray-600">Tambah atau edit misi (video, teks, kuis).</p>
+                </div>
+                
+                <!-- Kartu Admin: Progres Siswa -->
+                <div class="card-hover bg-white p-6 rounded-xl shadow-lg text-center cursor-pointer">
+                    <i class="fas fa-chart-line text-green-600 text-5xl"></i>
+                    <h3 class="mt-4 text-xl font-bold text-gray-900">Progres Siswa</h3>
+                    <p class="mt-1 text-gray-600">Lihat siapa yang sudah selesai bab.</p>
+                </div>
+                
+                <!-- Kartu Admin: Pengumuman -->
+                <div class="card-hover bg-white p-6 rounded-xl shadow-lg text-center cursor-pointer">
+                    <i class="fas fa-bullhorn text-yellow-600 text-5xl"></i>
+                    <h3 class="mt-4 text-xl font-bold text-gray-900">Kirim Pengumuman</h3>
+                    <p class="mt-1 text-gray-600">Buat info baru untuk halaman beranda.</p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ===== MODAL UNTUK MENAMPILKAN MATERI ===== -->
+    <div id="materiModal" class="page fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-xl shadow-2xl max-w-3xl w-full overflow-hidden">
+            <!-- Header Modal -->
+            <div class="flex justify-between items-center p-4 border-b">
+                <h3 id="materiTitle" class="text-xl font-bold text-gray-900">Judul Materi</h3>
+                <button onclick="closeMateri()" class="text-gray-500 hover:text-gray-800 text-3xl">&times;</button>
+            </div>
+            <!-- Konten Modal (Video, Teks, dll) -->
+            <div id="materiContent" class="p-6 max-h-[70vh] overflow-y-auto">
+                <!-- Konten akan di-generate oleh JavaScript -->
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        // --- Database Materi (Mockup) ---
+        const chaptersData = {
+            'bab1': {
+                title: 'Bab 1: Pulau Geografi',
+                description: 'Di pulau ini, kita akan belajar tentang peta, iklim, dan mengapa manusia tinggal di tempat yang berbeda-beda.',
+                materi: [
+                    { type: 'video', title: 'Misi 1.1: Apa itu Ruang?', icon: 'fa-play-circle', color: 'text-red-500', 
+                      content: 'https://www.youtube.com/embed/videoseries?list=PLIRj181t-gmwS-P-Sso-5-0p3f-cERg4a' }, // Ganti dengan URL video YouTube
+                    
+                    { type: 'infografis', title: 'Misi 1.2: Membaca Peta', icon: 'fa-map', color: 'text-blue-500', 
+                      content: 'https://placehold.co/800x1200/ffffff/333333?text=Contoh+Infografis+Peta' }, // Ganti dengan URL gambar
+                    
+                    { type: 'audio', title: 'Misi 1.3: Cerita Iklim Tropis', icon: 'fa-headphones', color: 'text-purple-500', 
+                      content: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3' }, // Ganti dengan URL file audio
+                    
+                    { type: 'text', title: 'Misi 1.4: Catatan Penjelajah', icon: 'fa-file-alt', color: 'text-gray-700', 
+                      content: `<h3>Rangkuman Materi: Iklim dan Cuaca</h3><p>Iklim adalah kondisi rata-rata cuaca di suatu wilayah dalam jangka waktu yang lama, sementara cuaca adalah kondisi atmosfer sesaat.</p><p>Indonesia memiliki iklim tropis karena berada di garis khatulistiwa. Ciri-cirinya adalah suhu udara tinggi sepanjang tahun dan memiliki dua musim: musim hujan dan musim kemarau.</p>` }, // Konten teks HTML
+                    
+                    { type: 'quiz', title: 'Misi 1.5: Kuis Peta Buta', icon: 'fa-puzzle-piece', color: 'text-green-500', 
+                      content: 'https://quizizz.com/join' } // Ganti dengan URL kuis
+                ]
+            },
+            'bab2': {
+                title: 'Bab 2: Desa Interaksi',
+                description: 'Menjelajahi bagaimana manusia berinteraksi, aturan (norma), dan lembaga sosial di sekitar kita.',
+                materi: [
+                    { type: 'video', title: 'Misi 2.1: Apa itu Interaksi Sosial?', icon: 'fa-play-circle', color: 'text-red-500', 
+                      content: 'https://www.youtube.com/embed/videoseries?list=PLIRj181t-gmwS-P-Sso-5-0p3f-cERg4a' },
+                    
+                    { type: 'text', title: 'Misi 2.2: Syarat Interaksi Sosial', icon: 'fa-file-alt', color: 'text-gray-700', 
+                      content: '<h3>Syarat Terjadinya Interaksi Sosial</h3><p>Ada dua syarat utama: 1. Kontak Sosial (bisa langsung/tidak langsung) dan 2. Komunikasi (adanya pengirim, penerima, pesan, dan umpan balik).</p>' },
+                    
+                    { type: 'quiz', title: 'Misi 2.3: Kuis Norma & Lembaga', icon: 'fa-puzzle-piece', color: 'text-green-500', 
+                      content: 'https://kahoot.it/' }
+                ]
+            }
+            // Tambahkan data untuk bab 3 dan 4 di sini
+        };
+
+        // --- Fungsi Navigasi Halaman ---
+        const allPages = document.querySelectorAll('.page');
+        
+        function showPage(pageId) {
+            // Sembunyikan semua halaman
+            allPages.forEach(page => {
+                page.style.display = 'none';
+            });
+            
+            // Tampilkan halaman yang diminta
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.style.display = 'block';
+            }
+            
+            // Tutup menu mobile jika terbuka
+            document.getElementById('mobile-menu').classList.add('hidden');
+        }
+
+        // --- Fungsi Tampilkan Detail Bab ---
+        const chapterPage = document.getElementById('chapterPage');
+        const chapterTitle = document.getElementById('chapterTitle');
+        const chapterDescription = document.getElementById('chapterDescription');
+        const chapterMisiList = document.getElementById('chapterMisiList');
+
+        function showChapter(chapterId) {
+            const data = chaptersData[chapterId];
+            if (!data) return;
+
+            // Set judul dan deskripsi bab
+            chapterTitle.textContent = data.title;
+            chapterDescription.textContent = data.description;
+
+            // Kosongkan daftar misi sebelumnya
+            chapterMisiList.innerHTML = '';
+
+            // Buat daftar misi baru
+            data.materi.forEach(misi => {
+                const misiElement = document.createElement('div');
+                misiElement.className = 'bg-white p-4 rounded-xl shadow-lg flex items-center justify-between card-hover cursor-pointer';
+                
+                misiElement.innerHTML = `
+                    <div class="flex items-center">
+                        <i class="fas ${misi.icon} ${misi.color} text-3xl mr-4 w-8 text-center"></i>
+                        <div>
+                            <h3 class="font-bold text-lg text-gray-800">${misi.title}</h3>
+                            <span class="text-sm text-gray-500">${misi.type.charAt(0).toUpperCase() + misi.type.slice(1)}</span>
+                        </div>
+                    </div>
+                    <button class="bg-blue-600 text-white py-2 px-5 rounded-lg font-semibold hover:bg-blue-700 transition duration-300">
+                        Mulai
+                    </button>
+                `;
+                
+                // Tambahkan event listener ke tombol "Mulai"
+                misiElement.querySelector('button').addEventListener('click', () => {
+                    showMateri(misi.type, misi.content, misi.title);
+                });
+
+                chapterMisiList.appendChild(misiElement);
+            });
+
+            // Tampilkan halaman bab
+            showPage('chapterPage');
+        }
+
+        // --- Fungsi Tampilkan Modal Materi ---
+        const materiModal = document.getElementById('materiModal');
+        const materiTitle = document.getElementById('materiTitle');
+        const materiContent = document.getElementById('materiContent');
+
+        function showMateri(type, content, title) {
+            materiTitle.textContent = title;
+            materiContent.innerHTML = ''; // Kosongkan konten
+
+            switch(type) {
+                case 'video':
+                    materiContent.innerHTML = `
+                        <div class="aspect-w-16 aspect-h-9">
+                            <iframe src="${content}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen class="w-full h-full rounded-lg"></iframe>
+                        </div>
+                    `;
+                    break;
+                case 'infografis':
+                     materiContent.innerHTML = `
+                        <img src="${content}" alt="${title}" class="w-full h-auto rounded-lg shadow-md">
+                    `;
+                    break;
+                case 'audio':
+                    materiContent.innerHTML = `
+                        <p class="text-gray-700 mb-4">Dengarkan audio materi berikut:</p>
+                        <audio controls class="w-full">
+                            <source src="${content}" type="audio/mpeg">
+                            Browser kamu tidak mendukung elemen audio.
+                        </audio>
+                    `;
+                    break;
+                case 'text':
+                    materiContent.innerHTML = `<div class="prose max-w-none">${content}</div>`; // 'prose' dari tailwind typography (jika di-load)
+                    break;
+                case 'quiz':
+                    materiContent.innerHTML = `
+                        <p class="text-lg text-gray-700 mb-6">Kamu akan diarahkan ke website kuis eksternal (seperti Quizizz atau Kahoot). Siap?</p>
+                        <a href="${content}" target="_blank" class="w-full text-center block bg-green-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-green-700 transition duration-300 text-xl">
+                            <i class="fas fa-external-link-alt mr-2"></i> Buka Kuis
+                        </a>
+                    `;
+                    break;
+            }
+
+            materiModal.style.display = 'flex';
+        }
+
+        // --- Fungsi Tutup Modal Materi ---
+        function closeMateri() {
+            materiModal.style.display = 'none';
+            materiContent.innerHTML = ''; // Hentikan video/audio saat ditutup
+        }
+
+        // --- Event Listener untuk Menu Mobile ---
+        document.getElementById('mobile-menu-button').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // --- Tampilkan Halaman Beranda saat pertama kali load ---
+        document.addEventListener('DOMContentLoaded', () => {
+            showPage('homePage');
+        });
+    </script>
+</body>
+</html>
